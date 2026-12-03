@@ -37,17 +37,26 @@ unscrambled readings). It never modifies any setting on the bike.
 
 ## Installation
 
-### HACS (recommended)
+### Home Assistant Marketplace (recommended)
 
-1. Open **HACS** in Home Assistant.
-2. Open the menu (⋮) → **Custom repositories**.
-3. Add `https://github.com/Bluicie/ha-flyer-fit` with category **Integration**.
-4. Search for **Flyer FIT E-Bike**, download it, and restart Home Assistant.
+Home Assistant 2026.11 and newer have the Marketplace built in, under
+**Settings → Marketplace**. This integration is not in the Marketplace catalog yet, so add
+the repository with this link:
 
+[![Open this repository in the Home Assistant Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Bluicie&repository=ha-flyer-fit&category=integration)
+
+Or add `https://github.com/Bluicie/ha-flyer-fit` as a custom repository in the Marketplace,
+with category **Integration**. Then install **Flyer FIT E-Bike** and restart Home
+Assistant. New versions appear under **Settings → Updates**.
+
+On older Home Assistant versions, the same link and steps work in HACS.
+
+<!-- ha-marketplace:exclude-start -->
 ### Manual
 
 Copy `custom_components/flyer_fit` into your Home Assistant `config/custom_components/`
 directory and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ### Adding your bike
 
@@ -57,6 +66,14 @@ Switch the bike on near a Bluetooth adapter or proxy. It appears automatically u
 
 If the bike requests Bluetooth pairing, the integration pairs automatically on its first
 read.
+
+### Removing the integration
+
+1. Go to **Settings → Devices & services → Flyer FIT E-Bike**. For each bike, open the
+   menu (⋮) of its entry and choose **Delete**.
+2. Remove **Flyer FIT E-Bike** in the Marketplace (or HACS), or delete
+   `custom_components/flyer_fit` if you installed it manually.
+3. Restart Home Assistant.
 
 ## ESP32 as a Bluetooth proxy near the bike
 
