@@ -10,9 +10,9 @@ LOGGER = logging.getLogger(__package__)
 # single Bluetooth connection for a few seconds, so keep this modest.
 UPDATE_INTERVAL = timedelta(minutes=2)
 
-# When the bike starts advertising again (switched on), read it right away, but not
-# more often than this.
-MIN_SECONDS_BETWEEN_POLLS = 60
+# When the bike is switched on, wait this many seconds before the first read, so it
+# has finished starting up.
+POWER_ON_DELAY = 20
 
 # Readings with changed raw values kept for the diagnostics download.
 HISTORY_SIZE = 300

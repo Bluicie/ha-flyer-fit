@@ -61,9 +61,14 @@ async def read_bike(ble_device: BLEDevice, read_device_info: bool) -> FitData:
                         continue
                     # The bike wants an encrypted link: pair once, then try again.
                     LOGGER.info("Bike %s asks for pairing, pairing now", ble_device.address)
-                    await client.pair()
                     paired = True
-                    raw[uuid] = bytes(await client.read_gatt_char(uuid))
+                    try:
+                        async with asyncio.timeout(15):
+                            await client.pair()
+                        raw[uuid] = bytes(await client.read_gatt_char(uuid))
+                    except (BleakError, NotImplementedError, TimeoutError) as pair_err:
+                        # Some adapters and proxies cannot pair; keep what was read.
+                        LOGGER.debug("Pairing with or reading %s failed: %s", uuid, pair_err)
         finally:
             try:
                 async with asyncio.timeout(5):
