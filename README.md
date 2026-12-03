@@ -29,7 +29,8 @@ unscrambled readings). It never modifies any setting on the bike.
 
 ## Requirements
 
-- Home Assistant with Bluetooth: a local adapter, or an ESPHome Bluetooth proxy
+- Home Assistant 2025.2 or newer.
+- Bluetooth in Home Assistant: a local adapter, or an ESPHome Bluetooth proxy
   **with active connections** (`bluetooth_proxy: active: true`) near where the bike parks.
 - The bike can hold only one Bluetooth connection at a time. While Home Assistant reads
   it (a few seconds), the FIT app cannot connect, and vice versa.

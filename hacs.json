@@ -1,4 +1,5 @@
 {
   "name": "Flyer FIT E-Bike",
+  "homeassistant": "2025.2.0",
   "render_readme": true
 }
